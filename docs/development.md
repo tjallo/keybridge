@@ -112,7 +112,7 @@ docker compose down
 Choose a semantic version in `x.y.z` format. Update the package files without creating an npm tag:
 
 ```sh
-VERSION=3.1.0
+VERSION=3.2.0
 npm version "$VERSION" --no-git-tag-version
 ```
 
