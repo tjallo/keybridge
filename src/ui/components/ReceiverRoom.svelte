@@ -119,7 +119,7 @@
   .receiver-connection {
     min-height: 1.5rem;
     margin: 0;
-    color: #92400e;
+    color: light-dark(#92400e, #fbbf24);
     font-size: 0.8125rem;
   }
 
@@ -150,7 +150,7 @@
     display: block;
     width: min(100%, 16rem);
     margin-bottom: 1rem;
-    color: #334155;
+    color: light-dark(#334155, #cbd5e1);
     font-size: 0.75rem;
     font-weight: 750;
   }
@@ -198,7 +198,7 @@
     width: 1.25rem;
     height: 1.25rem;
     border-radius: 999px;
-    background: #d1fae5;
+    background: light-dark(#d1fae5, #064e3b);
     color: var(--accent-strong);
     font-size: 0.75rem;
     font-weight: 800;
@@ -217,7 +217,7 @@
 
   .empty-state > div {
     margin-bottom: 1rem;
-    color: #a7f3d0;
+    color: light-dark(#a7f3d0, #065f46);
     font-size: 2.25rem;
   }
 

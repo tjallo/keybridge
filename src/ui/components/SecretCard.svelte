@@ -105,7 +105,7 @@
 
   .secret-card strong {
     display: block;
-    color: #1e293b;
+    color: light-dark(#1e293b, #e2e8f0);
     font-size: 0.875rem;
   }
 
@@ -127,15 +127,15 @@
   }
 
   .secret-card header > span.expiring {
-    background: #fff7ed;
-    color: #c2410c;
+    background: light-dark(#fff7ed, #2c1a0e);
+    color: light-dark(#c2410c, #fdba74);
   }
 
   .secret-value {
     min-height: 5.75rem;
     margin: 1rem 0 0;
     border-color: var(--border);
-    background: #f8fafc;
+    background: light-dark(#f8fafc, #0b1120);
     color: var(--text-strong);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.8125rem;

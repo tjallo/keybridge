@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Dark mode. It follows the system theme unless you choose light or dark in the header.
+
 ## [3.1.0]
 
 ### Added
