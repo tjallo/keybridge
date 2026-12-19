@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = process.env.CI === 'true';
+const port = process.env.E2E_PORT ?? '3000';
+const origin = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -16,16 +18,16 @@ export default defineConfig({
     { name: 'mobile-safari', use: { ...devices['iPhone 15'] } },
   ],
   use: {
-    baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:3000',
+    baseURL: origin,
     trace: 'retain-on-failure',
   },
   webServer: {
     command: 'npm run build && npm start',
-    url: 'http://127.0.0.1:3000/health',
+    url: `${origin}/health`,
     reuseExistingServer: false,
     env: {
-      PUBLIC_ORIGIN: 'http://127.0.0.1:3000',
-      PORT: '3000',
+      PUBLIC_ORIGIN: origin,
+      PORT: port,
     },
   },
   reporter: 'list',

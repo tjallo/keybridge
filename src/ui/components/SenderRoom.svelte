@@ -256,8 +256,7 @@
               autocomplete="off"
               spellcheck="false"
               placeholder="Paste or type secret text"
-              bind:value
-            ></textarea>
+              bind:value></textarea>
           </label>
         </div>
 

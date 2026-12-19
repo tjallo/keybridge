@@ -1,4 +1,4 @@
-FROM node:26.0.0-alpine AS dependencies
+FROM node:26.15.1-alpine AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci && chown -R node:node /app
@@ -17,7 +17,7 @@ ENV SOURCE_COMMIT=$SOURCE_COMMIT
 COPY . .
 RUN test -n "$SOURCE_COMMIT" && npm run build
 
-FROM node:26.0.0-alpine AS runtime
+FROM node:26.15.1-alpine AS runtime
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 WORKDIR /app
 COPY --from=build --chown=node:node /app/build ./build
@@ -28,9 +28,9 @@ USER node
 EXPOSE 3000
 CMD ["node","build/server/main.js"]
 
-FROM node:26.0.0-bookworm-slim AS browser-node
+FROM node:26.15.1-bookworm-slim AS browser-node
 
-FROM mcr.microsoft.com/playwright:v1.62.1-noble AS browser-test
+FROM mcr.microsoft.com/playwright:v1.66.1-noble AS browser-test
 COPY --from=browser-node /usr/local /usr/local
 WORKDIR /app
 COPY package.json package-lock.json ./

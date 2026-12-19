@@ -60,8 +60,7 @@
       readonly
       rows="3"
       aria-label={`Value for ${item.label}`}
-      value={revealed ? item.value : '••••••••••••'}
-    ></textarea>
+      value={revealed ? item.value : '••••••••••••'}></textarea>
 
     <div class="secret-actions">
       <button class="button secondary" type="button" onclick={() => (revealed = !revealed)}>
