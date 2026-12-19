@@ -3,11 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Transfer short-lived encrypted text secrets" />
-    <title>KeyBridge</title>
+    <title>KeyBridge - Send a password from desktop to phone, encrypted</title>
+    <meta
+      name="description"
+      content="Send passwords, tokens and recovery codes from a desktop browser to a phone with end-to-end encryption. No accounts, no database, and every item expires."
+    />
+    <!-- The relay fills in its own address in these URLs when it serves this page. -->
+    <link rel="canonical" href="__PUBLIC_ORIGIN__/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KeyBridge" />
+    <meta property="og:title" content="KeyBridge - Send a password from desktop to phone" />
+    <meta
+      property="og:description"
+      content="Short-lived, end-to-end encrypted text transfer between two browsers. No accounts, no database."
+    />
+    <meta property="og:url" content="__PUBLIC_ORIGIN__/" />
+    <meta property="og:image" content="__PUBLIC_ORIGIN__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#047857" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <div id="app"></div>
+    <!-- For crawlers and browsers that do not run JavaScript. -->
+    <noscript>
+      <h1>KeyBridge: send a secret, leave no trail</h1>
+      <p>
+        Pair a desktop with one phone, transfer encrypted text such as passwords, tokens and
+        recovery codes, and let the room expire. There are no accounts and no database.
+      </p>
+      <p>KeyBridge needs JavaScript to encrypt and decrypt in your browser.</p>
+      <p><a href="https://github.com/tjallo/keybridge">Source code on GitHub</a></p>
+    </noscript>
     <script type="module" src="/src/ui/main.ts"></script>
   </body>
 </html>

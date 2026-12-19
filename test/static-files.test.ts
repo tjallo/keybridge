@@ -32,10 +32,16 @@ function get(port: number, path: string, method = 'GET'): Promise<ResponseResult
 test('static server handles methods, routes, missing assets, HEAD, and malformed paths', async (context) => {
   const root = await mkdtemp(join(tmpdir(), 'keybridge-static-'));
   await mkdir(join(root, 'assets'));
-  await writeFile(join(root, 'index.html'), '<!doctype html><title>KeyBridge</title>');
+  await writeFile(
+    join(root, 'index.html'),
+    '<!doctype html><link rel="canonical" href="__PUBLIC_ORIGIN__/">',
+  );
+  await writeFile(join(root, 'og-image.png'), 'png');
   await writeFile(join(root, 'assets', 'app.js'), 'console.log("ok")');
 
-  const server = createServer((incoming, response) => serveStatic(incoming, response, root));
+  const server = createServer((incoming, response) =>
+    serveStatic(incoming, response, root, 'https://keybridge.example'),
+  );
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   context.after(async () => {
     await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -53,6 +59,21 @@ test('static server handles methods, routes, missing assets, HEAD, and malformed
   assert.equal(head.status, 200);
   assert.equal(head.body, '');
   assert.equal(head.headers['content-length'], String('console.log("ok")'.length));
+
+  for (const path of ['/', '/index.html', '/rooms/example']) {
+    const page = await get(port, path);
+    assert.match(page.body, /href="https:\/\/keybridge\.example\/"/);
+    assert.equal(page.headers['content-length'], String(Buffer.byteLength(page.body)));
+  }
+  assert.equal((await get(port, '/', 'HEAD')).body, '');
+  assert.match(
+    (await get(port, '/robots.txt')).body,
+    /^Sitemap: https:\/\/keybridge\.example\/sitemap\.xml$/m,
+  );
+  const sitemap = await get(port, '/sitemap.xml');
+  assert.equal(sitemap.headers['content-type'], 'application/xml');
+  assert.match(sitemap.body, /<loc>https:\/\/keybridge\.example\/<\/loc>/);
+  assert.equal((await get(port, '/og-image.png')).headers['content-type'], 'image/png');
 
   const post = await get(port, '/', 'POST');
   assert.equal(post.status, 405);
