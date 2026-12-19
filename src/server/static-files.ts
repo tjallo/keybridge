@@ -1,4 +1,4 @@
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { securityHeaders } from './security.js';
@@ -9,12 +9,14 @@ const CONTENT_TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.json': 'application/json',
+  '.png': 'image/png',
 };
 
 export function serveStatic(
   request: IncomingMessage,
   response: ServerResponse,
   root = 'dist',
+  publicOrigin = 'http://localhost:3000',
 ): void {
   const method = request.method ?? 'GET';
   if (method !== 'GET' && method !== 'HEAD') {
@@ -42,10 +44,37 @@ export function serveStatic(
     return;
   }
 
+  // Generated rather than shipped as files, because both need this instance's own address.
+  if (path === '/robots.txt') {
+    sendText(
+      method,
+      response,
+      'text/plain; charset=utf-8',
+      `User-agent: *\nDisallow:\n\nSitemap: ${publicOrigin}/sitemap.xml\n`,
+    );
+    return;
+  }
+  if (path === '/sitemap.xml') {
+    sendText(
+      method,
+      response,
+      'application/xml',
+      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${publicOrigin}/</loc></url></urlset>`,
+    );
+    return;
+  }
+
   const file = resolveFile(root, path);
   if (!file) {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     response.end('Not found');
+    return;
+  }
+
+  // Link previews and most crawlers need absolute URLs in the served HTML.
+  if (file === join(root, 'index.html')) {
+    const html = readFileSync(file, 'utf8').replaceAll('__PUBLIC_ORIGIN__', publicOrigin);
+    sendText(method, response, 'text/html; charset=utf-8', html);
     return;
   }
 
@@ -68,6 +97,11 @@ export function serveStatic(
     response.end();
   });
   stream.pipe(response);
+}
+
+function sendText(method: string, response: ServerResponse, type: string, body: string): void {
+  response.writeHead(200, { 'Content-Type': type, 'Content-Length': Buffer.byteLength(body) });
+  response.end(method === 'HEAD' ? undefined : body);
 }
 
 function requestPath(request: IncomingMessage): string | null {

@@ -4,7 +4,9 @@ import { Relay } from './relay.js';
 import { serveStatic } from './static-files.js';
 
 const config = loadServerConfig();
-const server = createServer((request, response) => serveStatic(request, response));
+const server = createServer((request, response) =>
+  serveStatic(request, response, 'dist', config.publicOrigin),
+);
 const relay = new Relay(server, config.publicOrigin, Date.now, config.proxy);
 let stopping = false;
 

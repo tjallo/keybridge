@@ -2,6 +2,11 @@
 
 ## [3.1.0]
 
+### Added
+
+- Search and link preview metadata, a share image, icons, `robots.txt` and `sitemap.xml`, using the
+  address in `PUBLIC_ORIGIN`.
+
 ### Security
 
 - Update `ws` to fix a memory exhaustion denial of service in the relay.
