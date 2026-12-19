@@ -371,14 +371,14 @@
     width: min(100%, 15rem);
     height: auto;
     margin: 1.75rem 0;
-    background: var(--surface);
+    background: #ffffff;
     image-rendering: pixelated;
   }
 
   .link-field label,
   .send-form label {
     display: block;
-    color: #334155;
+    color: light-dark(#334155, #cbd5e1);
     font-size: 0.75rem;
     font-weight: 750;
   }
@@ -406,7 +406,7 @@
   }
 
   .pin-panel h2 span {
-    color: #a7f3d0;
+    color: light-dark(#a7f3d0, #065f46);
   }
 
   .pin-panel > p:not(.section-label) {

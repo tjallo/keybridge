@@ -10,8 +10,8 @@ permissions:
 
 env:
   CI: 'true'
-  REGISTRY: gitea.tailebf42a.ts.net
-  IMAGE: gitea.tailebf42a.ts.net/tjallo/keybridge
+  REGISTRY: gitea.home.arpa
+  IMAGE: gitea.home.arpa/tjallo/keybridge
 
 jobs:
   publish:

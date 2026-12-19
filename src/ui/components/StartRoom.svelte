@@ -90,7 +90,7 @@
 
   .flow-card {
     position: relative;
-    border-left: 1px solid #dbe2ea;
+    border-left: 1px solid light-dark(#dbe2ea, #334155);
     padding: 0.5rem 0 0.5rem 2rem;
   }
 
@@ -112,7 +112,7 @@
   }
 
   .flow-step + .flow-step {
-    border-top: 1px solid #edf1f5;
+    border-top: 1px solid light-dark(#edf1f5, #1e293b);
   }
 
   .flow-step > span {
@@ -124,7 +124,7 @@
   }
 
   .flow-step strong {
-    color: #1e293b;
+    color: light-dark(#1e293b, #e2e8f0);
     font-size: 0.875rem;
   }
 

@@ -28,7 +28,7 @@ The browsers encrypt pairing messages and secret values before transmission. The
 | --------------- | ------------------------------------------------------------ |
 | Topology        | One Sender, one Receiver, and one Relay process              |
 | Encryption      | P-256 ECDH, HKDF-SHA-256, and AES-256-GCM through Web Crypto |
-| Storage         | Relay memory and browser `sessionStorage` only               |
+| Storage         | Relay memory and browser `sessionStorage` for room data      |
 | Item lifetime   | 30, 60, 120, or 300 seconds                                  |
 | Room lifetime   | 10 minutes after creation, item storage, or extension        |
 | Reconnection    | Independent 60-second grace period for each browser          |

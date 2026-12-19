@@ -12,7 +12,7 @@ This is an end-to-end encrypted Relay, not a fully trustless service. A public w
 
 The Relay sees source address groups, connection times, room associations, ciphertext sizes, item expiration times, and protocol events. It can refuse, delay, drop, duplicate, reorder, or retain encrypted data and can lie about availability. Authentication detects header or ciphertext modification. Browser replay tracking and authenticated expiry reject duplicate and stale items. Software cannot force a malicious Relay to delete retained bytes.
 
-No database, queue, object store, analytics, telemetry, cookie, local storage, IndexedDB, or service worker is used. Room state, rate data, encrypted pairing frames, and encrypted items exist in Relay memory. Logs contain aggregate events and errors, never room IDs, credentials, ciphertext, links, PINs, labels, values, or full addresses.
+No database, queue, object store, analytics, telemetry, cookie, IndexedDB, or service worker is used. Browser `localStorage` holds only a chosen light or dark theme. Room state, rate data, encrypted pairing frames, and encrypted items exist in Relay memory. Logs contain aggregate events and errors, never room IDs, credentials, ciphertext, links, PINs, labels, values, or full addresses.
 
 ## Forward-security limits
 

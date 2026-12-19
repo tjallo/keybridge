@@ -4,6 +4,7 @@
   import SenderRoom from './components/SenderRoom.svelte';
   import StartRoom from './components/StartRoom.svelte';
   import { SessionController } from './session/controller';
+  import { chooseTheme, currentTheme, type Theme } from './theme';
 
   const controller = new SessionController();
   let snapshot = controller.snapshot;
@@ -70,6 +71,16 @@
         </svg>
         <span>Source</span>
       </a>
+      <select
+        class="theme-select"
+        aria-label="Theme"
+        value={currentTheme()}
+        onchange={(event) => chooseTheme(event.currentTarget.value as Theme)}
+      >
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
       <span class="version">v{__APP_VERSION__}</span>
     </nav>
   </div>
@@ -153,7 +164,7 @@
 </main>
 
 <footer class="site-footer">
-  <span>No accounts · No analytics · Session storage only</span>
+  <span>No accounts · No analytics · Secrets stay in session storage</span>
   <a href="https://github.com/tjallo/keybridge" rel="noreferrer" target="_blank">
     View source on GitHub
   </a>

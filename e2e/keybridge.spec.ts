@@ -283,3 +283,27 @@ test('security headers, transparency, fragment removal, and second Receiver reje
   await expect(second.getByRole('alert')).toContainText('room is no longer available');
   await endRoom(sender);
 });
+
+test('theme follows the system until one is chosen', async ({ page, baseURL }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const light = 'rgb(248, 250, 252)';
+  const dark = 'rgb(11, 17, 32)';
+  const theme = page.getByLabel('Theme');
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await navigate(page, baseURL!);
+  await expect(theme).toHaveValue('system');
+  await expect.poll(background).toBe(dark);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(background).toBe(light);
+
+  await theme.selectOption('dark');
+  await expect.poll(background).toBe(dark);
+  await reload(page);
+  await expect(theme).toHaveValue('dark');
+  await expect.poll(background).toBe(dark);
+
+  await theme.selectOption('system');
+  await expect.poll(background).toBe(light);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
